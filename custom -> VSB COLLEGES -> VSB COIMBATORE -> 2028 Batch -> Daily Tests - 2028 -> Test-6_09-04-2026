@@ -1,0 +1,55 @@
+import java.util.*;
+
+class MyHashMap {
+    class Node {
+        int k, v;
+        Node next;
+        Node(int k, int v) { this.k = k; this.v = v; }
+    }
+
+    Node[] map = new Node[1009];
+
+    void put(int key, int value) {
+        int i = key % 1009;
+        for (Node c = map[i]; c != null; c = c.next)
+            if (c.k == key) { c.v = value; return; }
+        Node n = new Node(key, value);
+        n.next = map[i];
+        map[i] = n;
+    }
+
+    int get(int key) {
+        for (Node c = map[key % 1009]; c != null; c = c.next)
+            if (c.k == key) return c.v;
+        return -1;
+    }
+
+    void remove(int key) {
+        int i = key % 1009;
+        Node c = map[i], p = null;
+        while (c != null) {
+            if (c.k == key) {
+                if (p == null) map[i] = c.next;
+                else p.next = c.next;
+                return;
+            }
+            p = c;
+            c = c.next;
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = Integer.parseInt(sc.nextLine());
+        MyHashMap m = new MyHashMap();
+
+        while (n-- > 0) {
+            String[] s = sc.nextLine().split(" ");
+            if (s[0].equals("put")) m.put(Integer.parseInt(s[1]), Integer.parseInt(s[2]));
+            else if (s[0].equals("get")) System.out.println(m.get(Integer.parseInt(s[1])));
+            else m.remove(Integer.parseInt(s[1]));
+        }
+    }
+}
